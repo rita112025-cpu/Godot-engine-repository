@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_base.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/platform.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://scenes/coin.tscn" id="coin"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="enemy"]
+
+[node name="Level1" instance=ExtResource("base")]
+next_level = "res://scenes/level_2.tscn"
+
+[node name="LeftWall" parent="Platforms" instance=ExtResource("platform")]
+position = Vector2(-40, -400)
+size = Vector2(40, 1048)
+
+[node name="Ground1" parent="Platforms" instance=ExtResource("platform")]
+position = Vector2(0, 500)
+size = Vector2(700, 148)
+
+[node name="Ground2" parent="Platforms" instance=ExtResource("platform")]
+position = Vector2(850, 500)
+size = Vector2(600, 148)
+
+[node name="Ground3" parent="Platforms" instance=ExtResource("platform")]
+position = Vector2(1650, 500)
+size = Vector2(750, 148)
+
+[node name="RightWall" parent="Platforms" instance=ExtResource("platform")]
+position = Vector2(2400, -400)
+size = Vector2(40, 1048)
+
+[node name="Ledge1" parent="Platforms" instance=ExtResource("platform")]
+position = Vector2(320, 410)
+size = Vector2(140, 20)
+
+[node name="Ledge2" parent="Platforms" instance=ExtResource("platform")]
+position = Vector2(520, 320)
+size = Vector2(140, 20)
+
+[node name="Ledge3" parent="Platforms" instance=ExtResource("platform")]
+position = Vector2(1000, 410)
+size = Vector2(160, 20)
+
+[node name="Ledge4" parent="Platforms" instance=ExtResource("platform")]
+position = Vector2(1490, 420)
+size = Vector2(120, 20)
+
+[node name="Coin1" parent="Coins" instance=ExtResource("coin")]
+position = Vector2(390, 380)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("coin")]
+position = Vector2(590, 290)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("coin")]
+position = Vector2(775, 400)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("coin")]
+position = Vector2(1080, 380)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("coin")]
+position = Vector2(1290, 410)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("coin")]
+position = Vector2(1550, 390)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("coin")]
+position = Vector2(1950, 410)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("coin")]
+position = Vector2(2150, 470)
+
+[node name="Enemy1" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(1290, 500)
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("enemy")]
+position = Vector2(1950, 500)
+patrol_distance = 140.0

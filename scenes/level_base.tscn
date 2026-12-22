@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/goal.tscn" id="goal"]
+[ext_resource type="AudioStream" path="res://audio/coin.wav" id="coin_sound"]
+[ext_resource type="AudioStream" path="res://audio/stomp.wav" id="stomp_sound"]
+[ext_resource type="AudioStream" path="res://audio/fail.wav" id="fail_sound"]
+[ext_resource type="AudioStream" path="res://audio/win.wav" id="win_sound"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("level")
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Goal" parent="." instance=ExtResource("goal")]
+position = Vector2(2300, 500)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(100, 500)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="CoinLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 16.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+
+[node name="MessageLabel" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("coin_sound")
+
+[node name="StompSound" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("stomp_sound")
+
+[node name="FailSound" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("fail_sound")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("win_sound")
